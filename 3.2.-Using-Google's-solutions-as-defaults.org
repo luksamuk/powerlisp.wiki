@@ -1,4 +1,4 @@
-#+TITLE: Using Google's solutions
+#+TITLE: Using Google's solutions as defaults
 
 You may want to use Google's solutions instead of the built-in ones. This will require some very small tweaks.
 
