@@ -1,0 +1,61 @@
+#+TITLE: Creating external commands
+
+*** Calling an external program
+You may want to call an external program, effectively adding a new entry to Powerlisp to make it work as a launcher of sorts. Here is an example in which we create an utility to open our console.
+
+This can be done by using the =powerlisp-call-external= form, specially in association with =powerlisp-add-command= or =powerlisp-add-multi-commands=.
+
+#+BEGIN_SRC lisp
+(powerlisp-add-command 'terminal
+  (lambda ()
+    (powerlisp-call-external "/usr/bin/xterm")))
+#+END_SRC
+
+**** Calling an external program with multiple parameters
+It may be the case, however, that our program requires more than one parameter to work. For example consider the following Bash command for launching XTerm with SBCL open:
+
+#+BEGIN_SRC bash
+$ /usr/bin/xterm -class floating-window -e /usr/bin/sbcl
+#+END_SRC
+
+We have a couple of parameters being passed to =xterm=; =-class floating-window= ensures that XTerm's window acquires this class, which is important for my current window manager (it is a tiled window manager, so it makes the window show itself floating on screen). =-e /usr/bin/sbcl= just specifies that it should run SBCL directly, and close when SBCL finishes.
+
+Powerlisp allows you to pass these parameters without a problem; however, you will need to cut each whitespace-separated part into an individual string. Like this:
+
+#+BEGIN_SRC lisp
+(powerlisp-add-command 'repl
+  (lambda ()
+    (powerlisp-call-external "/usr/bin/xterm"
+      "-class" "floating-window" "-e" "/usr/bin/sbcl")))
+#+END_SRC
+
+*** Adding more than one command at once
+If you have plenty of commands, grouping them under a single =powerlisp-add-multi-commands= might be better organized and have better performance as well. For example, say we wanted to add both previous examples at once:
+
+#+BEGIN_SRC lisp
+(powerlisp-add-multi-commands
+  (list (cons 'terminal
+              (lambda ()
+                (powerlisp-call-external "/usr/bin/xterm")))
+        (cons 'repl
+              (lambda ()
+                (powerlisp-call-external "/usr/bin/xterm"
+                                         "-class" "floating-window"
+                                         "-e" "/usr/bin/sbcl")))))
+#+END_SRC
+
+In case it seems too visually busy, decoupling it into individual functions is not a problem:
+
+#+BEGIN_SRC lisp
+(defun my-spawn-terminal ()
+  (powerlisp-call-external "/usr/bin/xterm"))
+
+(defun my-spawn-repl ()
+  (powerlisp-call-external "/usr/bin/xterm"
+                           "-class" "floating-window"
+                           "-e" "/usr/bin/sbcl"))
+
+(powerlisp-add-multi-commands
+  (list (cons 'terminal #'my-spawn-terminal)
+        (cons 'repl     #'my-spawn-repl)))
+#+END_SRC
