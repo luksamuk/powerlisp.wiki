@@ -1,0 +1,3 @@
+#+TITLE: API Functions
+
+Below are the signatures of functions which you may want to use. All signatures were written explicitly as the way you should type them so they work as expected.
