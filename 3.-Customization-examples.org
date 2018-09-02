@@ -1,0 +1,5 @@
+#+TITLE: Customization examples
+
+In the next sections, I have compiled a few usage examples which you may want to add to your configuration files.
+
+Some are trivial; others may look more advanced and may require some comprehension of the Common Lisp language to use.
