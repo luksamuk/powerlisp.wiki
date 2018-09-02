@@ -1,0 +1,27 @@
+#+TITLE: Using Google's solutions
+
+You may want to use Google's solutions instead of the built-in ones. This will require some very small tweaks.
+
+** Using Chromium (or Chrome) as default browser
+All you need to do is change your default browser variable to the absolute path of your new browser.
+You will also want to change the incognito flag as well:
+#+BEGIN_SRC lisp
+(setf *browser-command* "/usr/bin/chromium")
+(setf *browser-incognito-flag* "--incognito")
+#+END_SRC
+
+** Using Google as default search engine
+All you need to do is add Google as your search engine, and then set its atom to the default.
+#+BEGIN_SRC lisp
+;; Use one of the following forms, but DON'T USE BOTH, unless you want
+;; to add Google twice to the search engines list!
+;; You may go for the first one if you want to add more search engines
+
+(powerlisp-add-multi-search-engines
+  '((google ("https://google.com/search?q="))))
+;; or
+(powerlisp-add-search-engine 'google '("https://google.com/search?q="))
+
+;; Set the default search engine
+(setf *default-search-engine* 'google)
+#+END_SRC
