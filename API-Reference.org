@@ -1,0 +1,7 @@
+#+TITLE: API Reference
+
+Powerlisp's configuration files are full-fledged Common Lisp source code which can be used to hack as much as you want.
+
+Possibilities are endless. However, you may want to take advantage of a special set of variables, functions and macros, which are designed to make it easier to write your own submenus, actions, and customize your favorite websites.
+
+The next sections will brief you on said forms, so you can tweak Powerlisp for your own purposes.
