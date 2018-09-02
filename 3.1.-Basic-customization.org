@@ -22,3 +22,6 @@ To-do.
 
 ** Adding extra search engines
 To-do.
+
+** Running on FreeBSD
+To-do.
