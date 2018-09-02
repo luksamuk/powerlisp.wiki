@@ -1,4 +1,6 @@
-#+TITLE: Using =rofi= instead of =dmenu= 
+#+TITLE: Basic customization
+
+** Using =rofi= instead of =dmenu= 
 
 It may be the case that you are more comfortable with =rofi=, and not with =dmenu=.
 
@@ -14,3 +16,9 @@ It may also look weird to have =rofi= on the bottom of your screen. If you wish 
 #+BEGIN_SRC lisp
 (setf *launcher-on-bottom* nil)
 #+END_SRC
+
+** Adding your favorite websites
+To-do.
+
+** Adding extra search engines
+To-do.
