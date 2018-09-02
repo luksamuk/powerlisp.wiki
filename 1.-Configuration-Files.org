@@ -1,0 +1,28 @@
+#+TITLE: Configuration Files
+
+Powerlisp is a very versatile tool.
+
+Customization is possible in many levels and, while being written in Common Lisp, this also implies that the code was written to be hacked directly.
+
+However, one might not feel very comfortable when directly changing the source code, specially given the fact that Powerlisp might receive an update or a change of sorts. For this reason, Powerlisp also accepts two extra files for extra configuration.
+
+** Location
+Those files can be created at two very specific locations:
+
+- =~/.powerlisp=
+- =~/.config/powerlisp.lisp=
+
+Don't worry if you're using both of these files; Powerlisp tries to find them in this given order and, if found, Powerlisp will attempt to evaluate both of them.
+
+** Emacs support
+Specifically on the case of file =~/.powerlisp=, Emacs might not load Lisp mode out-of-the-box. To make it work, just add the following to the beginning of file:
+
+#+BEGIN_SRC lisp
+;;; -*- mode: lisp -*-
+#+END_SRC
+
+** Custom paths
+It may be the case that you don't want Powerlisp to look for one or both of these files, or you may even want to put your configuration in a non-obvious way. In that case, just find a section on =powerlisp.lisp=, called "Loading User Configuration". In that section, the macro =(pl-probe-and-load filename)= is defined and used; just tweak this section to your liking, or you may even delete it, if you want.
+
+** Custom files and multiple-file configuration
+It is possible to directly load extra configuration files, even inside your own configuration files. You may load your files using the =load= form directly or, to prevent unwanted crashes on configuration files removal, just use the macro =pl-probe-and-load=, which was discussed above, directly.
